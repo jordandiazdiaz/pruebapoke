@@ -59,6 +59,9 @@ La aplicación estará disponible en `http://localhost:5173`
 - `npm run build` - Crea la versión de producción
 - `npm run preview` - Previsualiza la versión de producción
 - `npm run lint` - Ejecuta el linter de código
+- `npm run test` - Ejecuta las pruebas unitarias
+- `npm run test:ui` - Ejecuta las pruebas con interfaz gráfica
+- `npm run test:coverage` - Ejecuta las pruebas con reporte de cobertura
 
 ## 📁 Estructura del Proyecto
 
@@ -122,6 +125,57 @@ Se utilizó **React Context API** para el manejo de estado global, ya que:
 - Estados de carga visual para mejor UX
 - Mensajes de error claros y en español
 - Botones de reintentar cuando fallan las peticiones
+
+## 🧪 Pruebas Unitarias
+
+El proyecto incluye pruebas unitarias completas utilizando **Vitest** y **React Testing Library**.
+
+### Cobertura de Pruebas
+
+- ✅ **Servicios API** (`pokeapi.js`) - 11 pruebas
+  - Pruebas de peticiones exitosas
+  - Manejo de errores
+  - Parseo de cadenas de evolución
+  - Validación de parámetros
+
+- ✅ **Context** (`PokemonContext.jsx`) - 12 pruebas
+  - Valores iniciales
+  - Actualización de estados
+  - Manejo de providers
+  - Validación de propiedades
+
+- ✅ **Componentes React** - 33 pruebas
+  - `PokemonList`: Listado, paginación, estados de carga/error
+  - `PokemonDetail`: Detalles, información, sprites
+  - `EvolutionChain`: Cadena de evolución, navegación
+
+### Ejecutar Pruebas
+
+```bash
+# Ejecutar todas las pruebas
+npm run test
+
+# Ejecutar pruebas con interfaz gráfica
+npm run test:ui
+
+# Ejecutar pruebas con cobertura
+npm run test:coverage
+```
+
+### Archivos de Prueba
+
+```
+src/
+├── services/
+│   └── pokeapi.test.js
+├── context/
+│   └── PokemonContext.test.jsx
+├── components/
+│   ├── PokemonList.test.jsx
+│   ├── PokemonDetail.test.jsx
+│   └── EvolutionChain.test.jsx
+└── setupTests.js
+```
 
 ## 🎨 Diseño
 
