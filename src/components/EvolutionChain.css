@@ -1,0 +1,154 @@
+/* Estilos para la cadena de evolución */
+.evolution-chain-container {
+  background-color: #f8f9fa;
+  padding: 1.5rem;
+  border-radius: 8px;
+}
+
+/* Navegación entre evoluciones */
+.evolution-navigation {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  gap: 1rem;
+}
+
+.nav-button {
+  padding: 0.75rem 1.5rem;
+  background-color: #3498db;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  transition: background-color 0.3s ease;
+}
+
+.nav-button:hover:not(:disabled) {
+  background-color: #2980b9;
+}
+
+.nav-button:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+}
+
+.evolution-counter {
+  font-size: 1rem;
+  color: #2c3e50;
+  font-weight: 500;
+}
+
+/* Lista de evoluciones */
+.evolution-list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.evolution-item-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.evolution-item {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  min-width: 150px;
+  position: relative;
+}
+
+.evolution-item:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.evolution-item.current {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  transform: scale(1.1);
+}
+
+.evolution-item.current:hover {
+  transform: scale(1.1) translateY(-3px);
+}
+
+.evolution-sprite {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+}
+
+.evolution-sprite-placeholder {
+  width: 100px;
+  height: 100px;
+  background-color: #ecf0f1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: #95a5a6;
+  font-size: 0.85rem;
+}
+
+.evolution-name {
+  margin: 0.5rem 0 0 0;
+  font-weight: 600;
+  text-transform: capitalize;
+  font-size: 1rem;
+}
+
+.evolution-item.current .evolution-name {
+  color: white;
+}
+
+.current-badge {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  background-color: #2ecc71;
+  color: white;
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Flecha entre evoluciones */
+.evolution-arrow {
+  font-size: 2rem;
+  color: #7f8c8d;
+  font-weight: bold;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .evolution-navigation {
+    flex-direction: column;
+  }
+
+  .evolution-list {
+    flex-direction: column;
+  }
+
+  .evolution-item-wrapper {
+    flex-direction: column;
+  }
+
+  .evolution-arrow {
+    transform: rotate(90deg);
+  }
+
+  .nav-button {
+    width: 100%;
+  }
+}
