@@ -1,0 +1,524 @@
+{
+	"info": {
+		"_postman_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+		"name": "Pokédex API - PokeAPI Collection",
+		"description": "Colección de endpoints de PokeAPI utilizados en el proyecto Pokédex React",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "1. Listado de Especies",
+			"item": [
+				{
+					"name": "Obtener primera página (20 especies)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://pokeapi.co/api/v2/pokemon-species?limit=20&offset=0",
+							"protocol": "https",
+							"host": [
+								"pokeapi",
+								"co"
+							],
+							"path": [
+								"api",
+								"v2",
+								"pokemon-species"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "20",
+									"description": "Cantidad de resultados por página"
+								},
+								{
+									"key": "offset",
+									"value": "0",
+									"description": "Índice de inicio (0 = primera página)"
+								}
+							]
+						},
+						"description": "Obtiene el listado paginado de especies de Pokémon. Este endpoint se usa en el componente PokemonList."
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener segunda página",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://pokeapi.co/api/v2/pokemon-species?limit=20&offset=20",
+							"protocol": "https",
+							"host": [
+								"pokeapi",
+								"co"
+							],
+							"path": [
+								"api",
+								"v2",
+								"pokemon-species"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "20"
+								},
+								{
+									"key": "offset",
+									"value": "20",
+									"description": "offset = página * limit"
+								}
+							]
+						},
+						"description": "Ejemplo de paginación: segunda página con 20 especies más."
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener todas las especies (1000+)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://pokeapi.co/api/v2/pokemon-species?limit=10000&offset=0",
+							"protocol": "https",
+							"host": [
+								"pokeapi",
+								"co"
+							],
+							"path": [
+								"api",
+								"v2",
+								"pokemon-species"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10000",
+									"description": "Límite alto para obtener todos"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								}
+							]
+						},
+						"description": "Obtiene todas las especies disponibles (útil para conocer el total)."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints para obtener el listado paginado de especies de Pokémon"
+		},
+		{
+			"name": "2. Detalles de Especie",
+			"item": [
+				{
+					"name": "Obtener detalles de Pikachu",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://pokeapi.co/api/v2/pokemon-species/pikachu",
+							"protocol": "https",
+							"host": [
+								"pokeapi",
+								"co"
+							],
+							"path": [
+								"api",
+								"v2",
+								"pokemon-species",
+								"pikachu"
+							]
+						},
+						"description": "Obtiene información detallada de una especie específica por nombre. Incluye: color, hábitat, generación, descripción, URL de cadena de evolución, etc."
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener detalles por ID (Bulbasaur)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://pokeapi.co/api/v2/pokemon-species/1",
+							"protocol": "https",
+							"host": [
+								"pokeapi",
+								"co"
+							],
+							"path": [
+								"api",
+								"v2",
+								"pokemon-species",
+								"1"
+							]
+						},
+						"description": "También puedes obtener detalles usando el ID numérico del Pokémon."
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener detalles de Charizard",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://pokeapi.co/api/v2/pokemon-species/charizard",
+							"protocol": "https",
+							"host": [
+								"pokeapi",
+								"co"
+							],
+							"path": [
+								"api",
+								"v2",
+								"pokemon-species",
+								"charizard"
+							]
+						},
+						"description": "Ejemplo con Charizard para ver su cadena de evolución completa."
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener detalles de Eevee",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://pokeapi.co/api/v2/pokemon-species/eevee",
+							"protocol": "https",
+							"host": [
+								"pokeapi",
+								"co"
+							],
+							"path": [
+								"api",
+								"v2",
+								"pokemon-species",
+								"eevee"
+							]
+						},
+						"description": "Ejemplo con Eevee que tiene múltiples evoluciones."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints para obtener información detallada de especies específicas"
+		},
+		{
+			"name": "3. Datos de Pokémon (Sprites)",
+			"item": [
+				{
+					"name": "Obtener datos de Pikachu (sprites)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://pokeapi.co/api/v2/pokemon/pikachu",
+							"protocol": "https",
+							"host": [
+								"pokeapi",
+								"co"
+							],
+							"path": [
+								"api",
+								"v2",
+								"pokemon",
+								"pikachu"
+							]
+						},
+						"description": "Obtiene datos del Pokémon incluyendo sprites (imágenes), tipos, habilidades, estadísticas, etc. Se usa principalmente para obtener la imagen oficial."
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener datos de Charizard",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://pokeapi.co/api/v2/pokemon/charizard",
+							"protocol": "https",
+							"host": [
+								"pokeapi",
+								"co"
+							],
+							"path": [
+								"api",
+								"v2",
+								"pokemon",
+								"charizard"
+							]
+						},
+						"description": "Datos de Charizard incluyendo sprites de alta calidad."
+					},
+					"response": []
+				},
+				{
+					"name": "Obtener datos por ID (Bulbasaur)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://pokeapi.co/api/v2/pokemon/1",
+							"protocol": "https",
+							"host": [
+								"pokeapi",
+								"co"
+							],
+							"path": [
+								"api",
+								"v2",
+								"pokemon",
+								"1"
+							]
+						},
+						"description": "También funciona con ID numérico."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints para obtener datos del Pokémon (principalmente sprites e imágenes)"
+		},
+		{
+			"name": "4. Cadena de Evolución",
+			"item": [
+				{
+					"name": "Cadena de evolución de Bulbasaur (ID 1)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://pokeapi.co/api/v2/evolution-chain/1",
+							"protocol": "https",
+							"host": [
+								"pokeapi",
+								"co"
+							],
+							"path": [
+								"api",
+								"v2",
+								"evolution-chain",
+								"1"
+							]
+						},
+						"description": "Obtiene la cadena de evolución completa. Para Bulbasaur: Bulbasaur → Ivysaur → Venusaur"
+					},
+					"response": []
+				},
+				{
+					"name": "Cadena de evolución de Charmander (ID 2)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://pokeapi.co/api/v2/evolution-chain/2",
+							"protocol": "https",
+							"host": [
+								"pokeapi",
+								"co"
+							],
+							"path": [
+								"api",
+								"v2",
+								"evolution-chain",
+								"2"
+							]
+						},
+						"description": "Cadena de evolución: Charmander → Charmeleon → Charizard"
+					},
+					"response": []
+				},
+				{
+					"name": "Cadena de evolución de Eevee (ID 67)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://pokeapi.co/api/v2/evolution-chain/67",
+							"protocol": "https",
+							"host": [
+								"pokeapi",
+								"co"
+							],
+							"path": [
+								"api",
+								"v2",
+								"evolution-chain",
+								"67"
+							]
+						},
+						"description": "Ejemplo de cadena con múltiples evoluciones (Eevee tiene 8 evoluciones diferentes)"
+					},
+					"response": []
+				},
+				{
+					"name": "Cadena de evolución de Pikachu (ID 10)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://pokeapi.co/api/v2/evolution-chain/10",
+							"protocol": "https",
+							"host": [
+								"pokeapi",
+								"co"
+							],
+							"path": [
+								"api",
+								"v2",
+								"evolution-chain",
+								"10"
+							]
+						},
+						"description": "Cadena de evolución: Pichu → Pikachu → Raichu"
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints para obtener cadenas de evolución. El ID se obtiene del endpoint de especies."
+		},
+		{
+			"name": "5. Flujo Completo de Ejemplo",
+			"item": [
+				{
+					"name": "PASO 1: Listar especies (página 1)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://pokeapi.co/api/v2/pokemon-species?limit=20&offset=0",
+							"protocol": "https",
+							"host": [
+								"pokeapi",
+								"co"
+							],
+							"path": [
+								"api",
+								"v2",
+								"pokemon-species"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "20"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								}
+							]
+						},
+						"description": "FLUJO COMPLETO - PASO 1: Usuario ve el listado de Pokémon"
+					},
+					"response": []
+				},
+				{
+					"name": "PASO 2: Obtener detalles de especie (Charizard)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://pokeapi.co/api/v2/pokemon-species/charizard",
+							"protocol": "https",
+							"host": [
+								"pokeapi",
+								"co"
+							],
+							"path": [
+								"api",
+								"v2",
+								"pokemon-species",
+								"charizard"
+							]
+						},
+						"description": "PASO 2: Usuario hace clic en Charizard. Se obtienen detalles de la especie (color, hábitat, descripción, etc.)"
+					},
+					"response": []
+				},
+				{
+					"name": "PASO 3: Obtener sprite de Charizard",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://pokeapi.co/api/v2/pokemon/charizard",
+							"protocol": "https",
+							"host": [
+								"pokeapi",
+								"co"
+							],
+							"path": [
+								"api",
+								"v2",
+								"pokemon",
+								"charizard"
+							]
+						},
+						"description": "PASO 3: Se obtiene la imagen oficial del Pokémon (sprites.other.official-artwork.front_default)"
+					},
+					"response": []
+				},
+				{
+					"name": "PASO 4: Obtener cadena de evolución",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://pokeapi.co/api/v2/evolution-chain/2",
+							"protocol": "https",
+							"host": [
+								"pokeapi",
+								"co"
+							],
+							"path": [
+								"api",
+								"v2",
+								"evolution-chain",
+								"2"
+							]
+						},
+						"description": "PASO 4: Se obtiene la cadena de evolución usando la URL del PASO 2 (evolution_chain.url). Para Charizard: Charmander → Charmeleon → Charizard"
+					},
+					"response": []
+				},
+				{
+					"name": "PASO 5: Navegar a evolución anterior (Charmeleon)",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "https://pokeapi.co/api/v2/pokemon-species/charmeleon",
+							"protocol": "https",
+							"host": [
+								"pokeapi",
+								"co"
+							],
+							"path": [
+								"api",
+								"v2",
+								"pokemon-species",
+								"charmeleon"
+							]
+						},
+						"description": "PASO 5: Usuario hace clic en 'Evolución anterior' y se carga Charmeleon"
+					},
+					"response": []
+				}
+			],
+			"description": "Ejemplo de flujo completo de uso de la aplicación con todas las peticiones en orden"
+		}
+	],
+	"variable": [
+		{
+			"key": "base_url",
+			"value": "https://pokeapi.co/api/v2",
+			"type": "string"
+		}
+	]
+}
